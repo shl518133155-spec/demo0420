@@ -49,46 +49,142 @@ export default function TodoModal() {
 
   if (!todoModal.open) return null
 
-  const inputClass = 'w-full bg-[#0f0f1a] border border-[#1a2a4a] rounded px-3 py-2 text-sm text-gray-200 outline-none focus:border-purple-500'
-  const labelClass = 'block text-xs text-gray-400 mb-1'
+  const inputStyle = {
+    width: '100%',
+    background: 'var(--bg-base)',
+    border: '1px solid var(--border)',
+    borderRadius: '10px',
+    padding: '10px 14px',
+    color: 'var(--text-primary)',
+    fontSize: '14px',
+    outline: 'none',
+    transition: 'border-color 0.15s',
+    fontFamily: "'DM Sans', sans-serif",
+  }
+
+  const labelStyle = {
+    display: 'block',
+    fontSize: '12px',
+    fontWeight: 500,
+    color: 'var(--text-muted)',
+    marginBottom: '6px',
+    letterSpacing: '0.04em',
+  }
+
+  const focusStyle = (e) => { e.target.style.borderColor = 'var(--accent)' }
+  const blurStyle = (e) => { e.target.style.borderColor = 'var(--border)' }
 
   return (
-    <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50" onClick={close}>
-      <div className="bg-[#16213e] rounded-xl p-6 w-full max-w-md border border-[#1a2a4a]" onClick={e => e.stopPropagation()}>
-        <h2 className="text-base font-semibold text-gray-100 mb-4">{editing ? '编辑任务' : '新建任务'}</h2>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+    <div
+      className="fixed inset-0 flex items-center justify-center z-50 animate-fade-in"
+      style={{ background: 'rgba(0,0,0,0.75)', backdropFilter: 'blur(4px)' }}
+      onClick={close}
+    >
+      <div
+        className="animate-scale-in w-full max-w-lg rounded-2xl p-7"
+        style={{ background: 'var(--bg-surface)', border: '1px solid var(--border)', boxShadow: 'var(--shadow-lg)' }}
+        onClick={e => e.stopPropagation()}
+      >
+        <h2
+          className="text-xl font-semibold mb-6"
+          style={{ fontFamily: "'DM Serif Display', serif", color: 'var(--text-primary)' }}
+        >
+          {editing ? '编辑任务' : '新建任务'}
+        </h2>
+
+        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+          {/* Title */}
           <div>
-            <label className={labelClass}>标题 *</label>
-            <input className={inputClass} value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} placeholder="任务标题" />
+            <label style={labelStyle}>任务名称 *</label>
+            <input
+              style={inputStyle}
+              value={form.title}
+              onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
+              placeholder="输入任务名称"
+              onFocus={focusStyle}
+              onBlur={blurStyle}
+              autoFocus
+            />
           </div>
+
+          {/* Description */}
           <div>
-            <label className={labelClass}>描述</label>
-            <textarea className={inputClass} rows={2} value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} placeholder="详细描述（可选）" />
+            <label style={labelStyle}>任务描述</label>
+            <textarea
+              style={{ ...inputStyle, resize: 'none', minHeight: '80px' }}
+              value={form.description}
+              onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
+              placeholder="补充任务细节（可选）"
+              onFocus={focusStyle}
+              onBlur={blurStyle}
+            />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+
+          {/* Row: Priority + Due date */}
+          <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className={labelClass}>优先级</label>
-              <select className={inputClass} value={form.priority} onChange={e => setForm(f => ({ ...f, priority: Number(e.target.value) }))}>
-                <option value={2}>高</option>
-                <option value={1}>中</option>
-                <option value={0}>低</option>
+              <label style={labelStyle}>优先级</label>
+              <select
+                style={{ ...inputStyle, cursor: 'pointer' }}
+                value={form.priority}
+                onChange={e => setForm(f => ({ ...f, priority: Number(e.target.value) }))}
+                onFocus={focusStyle}
+                onBlur={blurStyle}
+              >
+                <option value={2} style={{ background: '#111110' }}>高</option>
+                <option value={1} style={{ background: '#111110' }}>中</option>
+                <option value={0} style={{ background: '#111110' }}>低</option>
               </select>
             </div>
             <div>
-              <label className={labelClass}>截止日期</label>
-              <input type="date" className={inputClass} value={form.dueDate} onChange={e => setForm(f => ({ ...f, dueDate: e.target.value }))} />
+              <label style={labelStyle}>截止日期</label>
+              <input
+                type="date"
+                style={{ ...inputStyle, cursor: 'pointer', colorScheme: 'dark' }}
+                value={form.dueDate}
+                onChange={e => setForm(f => ({ ...f, dueDate: e.target.value }))}
+                onFocus={focusStyle}
+                onBlur={blurStyle}
+              />
             </div>
           </div>
+
+          {/* Category */}
           <div>
-            <label className={labelClass}>分类</label>
-            <select className={inputClass} value={form.categoryId} onChange={e => setForm(f => ({ ...f, categoryId: e.target.value }))}>
-              <option value="">无分类</option>
-              {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+            <label style={labelStyle}>分类</label>
+            <select
+              style={{ ...inputStyle, cursor: 'pointer' }}
+              value={form.categoryId}
+              onChange={e => setForm(f => ({ ...f, categoryId: e.target.value }))}
+              onFocus={focusStyle}
+              onBlur={blurStyle}
+            >
+              <option value="" style={{ background: '#111110' }}>无分类</option>
+              {categories.map(c => (
+                <option key={c.id} value={c.id} style={{ background: '#111110' }}>{c.name}</option>
+              ))}
             </select>
           </div>
-          <div className="flex justify-end gap-2 mt-2">
-            <button type="button" onClick={close} className="px-4 py-2 text-sm text-gray-400 hover:text-gray-200">取消</button>
-            <button type="submit" className="px-4 py-2 text-sm bg-purple-600 hover:bg-purple-500 text-white rounded">
+
+          {/* Actions */}
+          <div className="flex items-center justify-end gap-3 pt-2">
+            <button
+              type="button"
+              onClick={close}
+              className="px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-150"
+              style={{ color: 'var(--text-secondary)', background: 'transparent', border: '1px solid var(--border)' }}
+              onMouseEnter={e => { e.currentTarget.style.background = 'var(--bg-elevated)' }}
+              onMouseLeave={e => { e.currentTarget.style.background = 'transparent' }}
+            >
+              取消
+            </button>
+            <button
+              type="submit"
+              className="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-150"
+              style={{ background: 'var(--accent)', color: '#111110' }}
+              onMouseEnter={e => e.currentTarget.style.opacity = '0.88'}
+              onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+            >
               {editing ? '保存' : '创建'}
             </button>
           </div>

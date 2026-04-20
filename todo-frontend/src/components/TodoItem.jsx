@@ -18,8 +18,8 @@ export default function TodoItem({ todo }) {
 
   return (
     <div
-      className="flex items-start gap-3 bg-[#16213e] rounded-lg px-4 py-3 border border-[#1a2a4a] hover:border-purple-800 transition-colors"
-      style={{ borderLeft: `3px solid ${priorityColor[todo.priority] || '#888'}` }}
+      className="flex items-start gap-4 bg-[#16213e] rounded-xl px-5 py-4 border border-[#1a2a4a] hover:border-purple-800 transition-colors"
+      style={{ borderLeft: `4px solid ${priorityColor[todo.priority] || '#888'}` }}
     >
       <button
         onClick={() => updateStatus.mutate({ id: todo.id, status: todo.status === 1 ? 0 : 1 })}
